@@ -18,6 +18,7 @@ export const linkInstagram = (usuario = contato.instagram) =>
 export const fotos = {
   jorge: 'images/jorge.webp',
   marceloForjando: 'images/marcelo-forjando.webp',
+  marceloContato: 'images/contato-imagem.png', 
 }
 
 export const produtos = [

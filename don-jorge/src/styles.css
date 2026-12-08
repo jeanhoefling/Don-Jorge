@@ -233,3 +233,27 @@ textarea { resize: vertical; }
 /* História: depoimento destacado dentro do texto */
 .depoimento { margin-top: 1.75rem; padding-left: 1.25rem; border-left: 3px solid var(--brasa); }
 .depoimento blockquote p { font-size: 1.15rem; }
+
+/* Contato */
+.redes { display: grid; gap: .75rem; margin-top: 2rem; max-width: 26rem; }
+.redes a { display: flex; align-items: center; gap: 1rem; padding: .8rem 1rem; text-decoration: none; overflow-wrap: anywhere;
+  border: 1px solid #3a332c; border-radius: 3px; transition: transform .25s, border-color .25s, background .25s, box-shadow .25s; }
+.redes-icone { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--ferro); color: var(--branco); font-size: 1.5rem; transition: background .25s, color .25s, transform .35s; }
+.redes strong { display: block; font: 600 1.25rem var(--titulo); color: var(--branco); }
+.redes small { display: block; font-size: .95rem; color: var(--cinza); }
+.redes a:focus-visible { border-color: var(--brasa); }
+.redes a:hover, .redes a:focus-visible { color: inherit; transform: translateX(8px); border-color: var(--brasa);
+  background: linear-gradient(90deg, #e8661c30, transparent); box-shadow: 0 10px 30px -14px #e8661c; }
+.redes a:hover .redes-icone, .redes a:focus-visible .redes-icone { background: var(--brasa); color: var(--preto); transform: rotate(-10deg) scale(1.1); }
+
+.contato-form { max-width: 40rem; text-align: center; }
+.contato-form p { margin-inline: auto; margin-bottom: 2rem; }
+.contato-form form { text-align: left; }
+
+@media (max-width: 800px) {
+  .contato > div:first-child { text-align: center; }
+  .redes { margin-inline: auto; text-align: left; }
+  .redes a:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .redes a, .redes-icone { transition: none; } }

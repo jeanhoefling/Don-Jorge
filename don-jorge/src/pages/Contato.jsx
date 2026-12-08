@@ -1,53 +1,50 @@
-import { useState } from 'react'
-import { contato, produtos, linkInstagram, linkWhatsApp } from '../content.js'
+import { FaWhatsapp, FaInstagram, FaHammer } from 'react-icons/fa6'
+import Foto from '../components/Foto.jsx'
+import FormWhatsApp from '../components/FormWhatsapp.jsx'
+import Revelar from '../components/Revelar.jsx'
+import { contato, fotos, linkInstagram, linkWhatsApp } from '../content.js'
+
+const redes = [
+  { nome: 'WhatsApp', usuario: contato.whatsappExibicao, Icone: FaWhatsapp, link: linkWhatsApp('Olá! Vim pelo site da Don Jorge.') },
+  { nome: 'Instagram da Don Jorge', usuario: `@${contato.instagram}`, Icone: FaInstagram, link: linkInstagram() },
+  { nome: 'Instagram do maker', usuario: `@${contato.maker}`, Icone: FaHammer, link: linkInstagram(contato.maker) },
+]
 
 export default function Contato() {
-  const [form, setForm] = useState({ nome: '', interesse: 'Kit parrillero', mensagem: '' })
-  const mudar = (e) => setForm({ ...form, [e.target.name]: e.target.value })
-
-  // Sem backend: o formulário só monta a mensagem e abre o WhatsApp
-  function enviar(e) {
-    e.preventDefault()
-    const texto = [`Olá! Meu nome é ${form.nome}.`, `Tenho interesse em: ${form.interesse}.`, form.mensagem]
-      .filter(Boolean)
-      .join('\n')
-    window.open(linkWhatsApp(texto), '_blank', 'noopener')
-  }
-
   return (
-    <section className="faixa duas-colunas topo-alinhado">
-      <div>
-        <h1>Fale com a Don Jorge</h1>
-        <p>Estamos em {contato.cidade} e enviamos para todo o Brasil.</p>
-        <dl>
-          <dt>WhatsApp</dt>
-          <dd><a href={linkWhatsApp('Olá! Vim pelo site da Don Jorge.')} target="_blank" rel="noreferrer">{contato.whatsappExibicao}</a></dd>
-          <dt>Instagram</dt>
-          <dd><a href={linkInstagram()} target="_blank" rel="noreferrer">@{contato.instagram}</a></dd>
-          <dt>Maker</dt>
-          <dd><a href={linkInstagram(contato.maker)} target="_blank" rel="noreferrer">@{contato.maker}</a></dd>
-        </dl>
-      </div>
+    <>
+      <Revelar as="section" className="faixa duas-colunas contato">
+        <div>
+          <h1>Gostou das nossas peças?</h1>
+          <p>
+            Entre em contato para fazer seu pedido, tirar dúvidas ou escolher um presente para quem ama um churrasco.
+            Estamos em {contato.cidade} e enviamos para todo o Brasil.
+          </p>
+          <ul className="redes">
+            {redes.map(({ nome, usuario, Icone, link }) => (
+              <li key={nome}>
+                <a href={link} target="_blank" rel="noreferrer">
+                  <span className="redes-icone"><Icone aria-hidden="true" /></span>
+                  <span>
+                    <strong>{nome}</strong>
+                    <small>{usuario}</small>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Foto src={fotos.marceloContato} alt="Marcelo Cancian forjando uma peça na bigorna" legenda="Marcelo" className="retrato" />
+      </Revelar>
 
-      <form onSubmit={enviar}>
-        <label>
-          Seu nome
-          <input name="nome" value={form.nome} onChange={mudar} required autoComplete="name" />
-        </label>
-        <label>
-          O que te interessa
-          <select name="interesse" value={form.interesse} onChange={mudar}>
-            <option>Kit parrillero</option>
-            {produtos.map((p) => <option key={p.id}>{p.nome}</option>)}
-            <option>Outro assunto</option>
-          </select>
-        </label>
-        <label>
-          Mensagem (opcional)
-          <textarea name="mensagem" rows="4" value={form.mensagem} onChange={mudar} />
-        </label>
-        <button type="submit" className="botao">Enviar pelo WhatsApp</button>
-      </form>
-    </section>
+      {/* Para tirar o formulário, apague este bloco */}
+      <div className="banda">
+        <Revelar as="section" className="faixa contato-form">
+          <h2>Prefere já mandar o pedido escrito?</h2>
+          <p>Preencha abaixo e a mensagem abre pronta no seu WhatsApp.</p>
+          <FormWhatsApp />
+        </Revelar>
+      </div>
+    </>
   )
 }
