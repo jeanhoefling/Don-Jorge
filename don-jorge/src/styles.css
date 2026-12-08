@@ -115,6 +115,8 @@ h3 { font: 600 1.35rem var(--titulo); color: var(--branco); margin: 1.5rem 0 .5r
 
 @media (prefers-reduced-motion: reduce) {
   .revelar { opacity: 1; transform: none; transition: none; }
+  .revelar:not(.visivel) .barra-aco { transform: none; }
+  .barra-aco { transition: none; }
   .vitrine a, .vitrine img, .vitrine-foto::after, .vitrine-acao { transition: none; }
 }
 
@@ -125,18 +127,70 @@ figcaption { color: var(--cinza); }
 .texto { max-width: 46rem; }
 
 /* Produtos */
+.produtos-topo { background: radial-gradient(70% 60% at 85% 0%, #e8661c2e, transparent 70%); }
 .intro { margin-bottom: 3rem; }
 .subtitulo { font-size: 1.6rem; }
-.regua a { display: grid; grid-template-columns: 11rem 1fr 4rem; align-items: center; gap: 1rem; padding: .7rem 0; text-decoration: none; }
-.barra-aco { display: block; height: 10px; border-radius: 5px;
-  background: repeating-linear-gradient(115deg, #5d5a56 0 5px, #e4e1db 8px, #5d5a56 12px); }
 
-.produto { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; border-top: 1px solid var(--ferro); }
-.produto > img { width: 100%; max-width: 500px; justify-self: center; }
+/* Régua de tamanhos */
+.regua a { display: grid; grid-template-columns: 11rem 1fr 4rem 52px; align-items: center; gap: 1rem;
+  min-height: 68px; padding: .25rem 1rem; margin: 0 -1rem; border-radius: 3px; text-decoration: none;
+  border-bottom: 1px solid var(--ferro); transition: background .25s, opacity .25s; }
+.regua-nome { transition: transform .25s, color .25s; }
+.regua-medida { transition: color .25s; white-space: nowrap; }
+.barra-aco { display: block; height: 10px; border-radius: 5px; transform-origin: left;
+  background: repeating-linear-gradient(115deg, #5d5a56 0 5px, #e4e1db 8px, #5d5a56 12px);
+  transition: transform .8s cubic-bezier(.2, .7, .2, 1) var(--atraso), filter .3s, box-shadow .3s; }
+.revelar:not(.visivel) .barra-aco { transform: scaleX(0); }
+.regua-miniatura { width: 52px; height: 60px; object-fit: cover; border-radius: 3px; border: 1px solid var(--brasa);
+  opacity: 0; transform: translateX(-10px) scale(.8); transition: opacity .25s, transform .25s; }
+
+/* no hover o aço "esquenta" e a foto da peça aparece */
+.regua a:focus-visible { background: linear-gradient(90deg, #e8661c26, transparent); }
+.regua a:focus-visible .barra-aco { filter: sepia(1) saturate(7) hue-rotate(-18deg); box-shadow: 0 0 16px #e8661c; }
+.regua a:focus-visible .regua-miniatura { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .regua:hover a:not(:hover) { opacity: .45; }
+  .regua a:hover { background: linear-gradient(90deg, #e8661c26, transparent); }
+  .regua a:hover .regua-nome { transform: translateX(6px); color: var(--branco); }
+  .regua a:hover .regua-medida { color: var(--brasa); font-weight: 600; }
+  .regua a:hover .barra-aco { filter: sepia(1) saturate(7) hue-rotate(-18deg); box-shadow: 0 0 16px #e8661c; }
+  .regua a:hover .regua-miniatura { opacity: 1; transform: none; }
+}
+
+/* Blocos de produto */
+.produto-bloco { scroll-margin-top: 75px; }
+.produto { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+
+.moldura { width: 100%; max-width: 460px; justify-self: center; }
+.moldura-foto { position: relative; padding: 12px; }
+.moldura-foto img { width: 100%; transition: transform .6s, filter .4s; }
+/* cantoneiras */
+.moldura-foto::before, .moldura-foto::after { content: ''; position: absolute; width: 44px; height: 44px;
+  border: 2px solid var(--brasa); transition: width .4s, height .4s; }
+.moldura-foto::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.moldura-foto::after { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+@media (hover: hover) {
+  .moldura:hover .moldura-foto::before, .moldura:hover .moldura-foto::after { width: 96px; height: 96px; }
+  .moldura:hover img { transform: scale(1.02); filter: brightness(1.12); }
+}
+.cota { display: flex; align-items: center; gap: .75rem; margin: .75rem 12px 0; color: var(--cinza); white-space: nowrap; }
+.cota::before, .cota::after { content: ''; flex: 1; height: 11px;
+  background: linear-gradient(var(--cinza), var(--cinza)) center / 100% 1px no-repeat; }
+.cota::before { border-left: 1px solid var(--cinza); }
+.cota::after { border-right: 1px solid var(--cinza); }
+
+.produto-info h2 { margin-bottom: .75rem; }
+/* detalhe de aço torcido, como o cabo das peças */
+.torcido { display: block; width: 90px; height: 6px; border-radius: 3px; margin-bottom: 1.25rem;
+  background: repeating-linear-gradient(115deg, #7a2d08 0 4px, var(--brasa) 7px, #7a2d08 10px); }
 
 dl { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.5rem; margin: 1.5rem 0 2rem; }
 dt { color: var(--cinza); }
 dd { color: var(--branco); }
+.produto dl { display: flex; flex-wrap: wrap; gap: .75rem; }
+.produto dl div { border: 1px solid #3a332c; border-radius: 3px; padding: .5rem .9rem; line-height: 1.4; }
+.produto dt { font-size: .85rem; }
+.produto dd { font: 600 1.25rem var(--titulo); }
 
 form { display: grid; gap: 1.1rem; background: var(--ferro); padding: clamp(1.25rem, 4vw, 2.25rem); border-radius: 3px; }
 label { display: grid; gap: .35rem; }
@@ -164,4 +218,11 @@ textarea { resize: vertical; }
   .vitrine { grid-template-columns: 1fr 1fr; }
   .regua a { grid-template-columns: 1fr auto; row-gap: .3rem; }
   .regua .barra-trilho { grid-column: 1 / -1; order: 3; }
+  .regua a { padding-block: .75rem; }
+  .regua-miniatura { display: none; }
+
+  /* produtos empilhados: tudo centralizado */
+  .produto { justify-items: center; }
+  .produto-info { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .produto dl { justify-content: center; }
 }

@@ -8,14 +8,14 @@ import Produtos from './pages/Produtos.jsx'
 import Contato from './pages/Contato.jsx'
 
 export default function App() {
-  const { pathname } = useLocation()
+  const { pathname, key } = useLocation()
 
   // Ao trocar de rota: vai para o produto pedido ou volta ao topo
   useEffect(() => {
     const alvo = pathname.startsWith('/produtos/') && document.getElementById(pathname.split('/')[2])
     if (alvo) alvo.scrollIntoView()
     else window.scrollTo(0, 0)
-  }, [pathname])
+  }, [pathname, key]) // key: clicar de novo no mesmo produto também rola até ele
 
   return (
     <>
