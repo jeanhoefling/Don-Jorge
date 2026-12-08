@@ -16,8 +16,8 @@ export const linkInstagram = (usuario = contato.instagram) =>
 
 // Coloque o arquivo em public/images e informe o caminho, ex.: 'images/jorge.jpg'
 export const fotos = {
-  jorge: null,
-  marceloForjando: null,
+  jorge: 'images/jorge.webp',
+  marceloForjando: 'images/marcelo-forjando.webp',
 }
 
 export const produtos = [

@@ -65,6 +65,9 @@ nav a.active { color: var(--branco); border-color: var(--brasa); }
 
 .foto { width: 100%; border-radius: 3px; }
 .retrato { aspect-ratio: 4 / 5; object-fit: cover; max-width: 440px; justify-self: center; }
+.foto-historia { width: 100%; max-width: 440px; justify-self: center; }
+.foto-historia figcaption { margin-top: .75rem; text-align: center; font-size: .95rem; }
+.texto .botao { margin-top: 1rem; }
 .reservado { display: grid; place-items: center; padding: 1.5rem; text-align: center; color: var(--cinza); border: 1px dashed var(--cinza); }
 .pendente { border: 1px dashed var(--cinza); color: var(--cinza); padding: 1rem; margin-bottom: 1.5rem; }
 
@@ -226,3 +229,7 @@ textarea { resize: vertical; }
   .produto-info { display: flex; flex-direction: column; align-items: center; text-align: center; }
   .produto dl { justify-content: center; }
 }
+
+/* História: depoimento destacado dentro do texto */
+.depoimento { margin-top: 1.75rem; padding-left: 1.25rem; border-left: 3px solid var(--brasa); }
+.depoimento blockquote p { font-size: 1.15rem; }
