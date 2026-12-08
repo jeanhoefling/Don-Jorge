@@ -13,7 +13,6 @@ export default function Footer() {
       </div>
       <div className="creditos">
         <p>Maker: <a href={linkInstagram(contato.maker)} target="_blank" rel="noreferrer">Marcelo Cancian</a></p>
-        <p>Fotos de produto: André Maino</p>
       </div>
     </footer>
   )

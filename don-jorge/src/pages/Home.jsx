@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { produtos } from '../content.js'
+import Revelar from '../components/Revelar.jsx'
+import { produtos, kit } from '../content.js'
 
 export default function Home() {
   return (
@@ -16,7 +17,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="faixa duas-colunas">
+      <Revelar as="section" className="faixa duas-colunas">
         <img className="foto" src="images/na-parrilla.webp" alt="Ferramentas Don Jorge apoiadas na grelha com carne sobre o fogo" />
         <div>
           <h2>Somos amantes do churrasco</h2>
@@ -29,24 +30,29 @@ export default function Home() {
             objeto com personalidade e utilidade, que também decora a sua área de churrasco.
           </p>
         </div>
-      </section>
+      </Revelar>
 
-      <section className="faixa">
+      <Revelar as="section" className="banda">
+        <div className="faixa">
         <h2>A linha completa</h2>
         <ul className="vitrine">
           {produtos.map((p) => (
             <li key={p.id}>
               <Link to={`/produtos/${p.id}`}>
-                <img src={p.imagem} alt="" loading="lazy" />
+                <span className="vitrine-foto">
+                  <img src={p.imagem} alt="" loading="lazy" />
+                  <span className="vitrine-acao">Ver detalhes</span>
+                </span>
                 <strong>{p.nome}</strong>
-                <span>{p.medida} cm</span>
+                <span className="vitrine-medida">{p.medida} cm</span>
               </Link>
             </li>
           ))}
         </ul>
-      </section>
+        </div>
+      </Revelar>
 
-      <section className="faixa duas-colunas inverter">
+      <Revelar as="section" className="faixa duas-colunas inverter">
         <img className="foto" src="images/pecas-e-caixas.webp" alt="Peças Don Jorge sobre a mesa, com caixas de madeira ao fundo" loading="lazy" />
         <div>
           <h2>Kit parrillero</h2>
@@ -54,15 +60,20 @@ export default function Home() {
             Artigos de churrasco feitos para facilitar a vida de quem se dedica a fazer o assado e ama fazer churrasco.
             São peças artesanais, forjadas à mão, com funcionalidade e originalidade.
           </p>
-          <p className="pendente">Espaço para texto: o que vem no kit, embalagem e opções de presente.</p>
+          <h3>O que vem no kit</h3>
+          <ul className="kit-itens">
+            {kit.map((item) => <li key={item}>{item}</li>)}
+          </ul>
           <Link to="/contato" className="botao">Consultar o kit</Link>
         </div>
-      </section>
+      </Revelar>
 
-      <section className="faixa legado">
+      <Revelar as="section" className="banda">
+        <div className="faixa legado">
         <blockquote>Don Jorge, mais que uma marca, um legado de trabalho.</blockquote>
         <Link to="/historia">Conheça a história por trás do nome</Link>
-      </section>
+        </div>
+      </Revelar>
     </>
   )
 }

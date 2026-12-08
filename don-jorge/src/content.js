@@ -56,3 +56,12 @@ export const produtos = [
 ]
 
 export const material = 'Aço 1020'
+
+// PROVISÓRIO: confirmar a composição real do kit antes de publicar
+export const kit = [
+  'Garfo pequeno (30 cm)',
+  'Garfo grande (40 cm)',
+  'Virador de carnes (60 cm)',
+  'Atiçador de brasas (70 cm)',
+  'Caixa de madeira para guardar ou presentear',
+]
